@@ -1,0 +1,50 @@
+# 産婦人科シミュレーション支援ツール
+
+Vercelにデプロイするだけで、チーム全員がAPIキー不要で使えるWebアプリです。
+
+## ファイル構成
+
+```
+simulation-app/
+├── api/
+│   └── generate.js      ← APIキーを隠すサーバー関数
+├── public/
+│   └── index.html       ← フロントエンド
+├── vercel.json          ← Vercel設定
+└── README.md
+```
+
+## デプロイ手順（約5分）
+
+### 1. GitHubにアップロード
+1. https://github.com にアクセスしてログイン（なければ無料登録）
+2. 「New repository」でリポジトリを作成（名前は何でもOK）
+3. このフォルダの中身をすべてアップロード
+
+### 2. Vercelにデプロイ
+1. https://vercel.com にアクセスしてGitHubでログイン
+2. 「Add New Project」→ 作成したリポジトリを選択
+3. 「Deploy」ボタンを押す（設定変更は不要）
+
+### 3. APIキーを登録（これだけ設定すればOK）
+1. Vercelのプロジェクトページ →「Settings」→「Environment Variables」
+2. 以下を追加：
+   - Name: `ANTHROPIC_API_KEY`
+   - Value: `sk-ant-...`（AnthropicのAPIキー）
+3. 「Save」→「Redeploy」
+
+### 4. URLをチームに共有
+デプロイ完了後に表示されるURL（例：`https://your-app.vercel.app`）を
+チームメンバーに共有するだけで、全員がAPIキーなしで使えます。
+
+## APIキーの取得
+
+https://console.anthropic.com でアカウント作成後、
+「API Keys」から発行してください。
+1回の資料生成あたり数円程度の従量課金です。
+
+## 注意事項
+
+- APIキーはVercelの環境変数に保存され、ユーザーには見えません
+- Vercelの無料プランで運用できます
+- アクセス制限が必要な場合はVercelの「Password Protection」機能をご利用ください
